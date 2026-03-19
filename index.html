@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keevs — 58-60 Rees James Rd Feasibility</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#131211;color:#e8e4df;font-family:'DM Sans',sans-serif;min-height:100vh}
+.hdr{padding:32px 28px 24px;border-bottom:1px solid rgba(201,162,39,.15);background:linear-gradient(180deg,rgba(201,162,39,.06) 0%,transparent 100%)}
+.hdr-tag{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:#c9a227;margin-bottom:6px}
+.hdr-title{font-size:28px;font-weight:800;font-family:'Playfair Display',serif;line-height:1.2}
+.hdr-sub{font-size:14px;color:#8a8a8a;margin-top:4px}
+.top-stats{padding:20px 28px;display:flex;gap:12px;flex-wrap:wrap}
+.cols{display:flex;flex-wrap:wrap}
+.col-l{flex:1 1 380px;padding:8px 28px 28px;border-right:1px solid rgba(255,255,255,.04)}
+.col-r{flex:1 1 380px;padding:8px 28px 28px}
+.section{margin-bottom:28px}
+.sec-title{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#c9a227;font-weight:600;margin-bottom:14px;border-bottom:1px solid rgba(201,162,39,.2);padding-bottom:8px}
+.slider-wrap{margin-bottom:20px}
+.slider-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.slider-label{font-size:13px;color:#8a8a8a;letter-spacing:.02em}
+.slider-val{font-size:15px;font-weight:600;color:#e8e4df;font-family:'DM Mono',monospace}
+input[type=range]{width:100%;accent-color:#c9a227;cursor:pointer;height:6px}
+.slider-note{font-size:11px;color:#6a6a6a;margin-top:3px;font-style:italic}
+.info-box{font-size:13px;color:#8a8a8a;padding:8px 12px;background:rgba(201,162,39,.06);border-radius:8px;border-left:3px solid #c9a227;margin-top:4px;line-height:1.6}
+.info-box strong{color:#e8e4df}
+.stat-box{background:rgba(255,255,255,.03);border-radius:10px;padding:16px 18px;border:1px solid rgba(255,255,255,.06);flex:1;min-width:160px}
+.stat-label{font-size:11px;color:#8a8a8a;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.stat-value{font-size:22px;font-weight:700;font-family:'DM Mono',monospace}
+.stat-sub{font-size:11px;color:#6a6a6a;margin-top:4px}
+.flex-row{display:flex;gap:12px;flex-wrap:wrap}
+.bar-row{display:flex;align-items:center;margin-bottom:8px}
+.bar-label{font-size:12px;color:#8a8a8a;width:160px;flex-shrink:0}
+.bar-track{flex:1;height:18px;background:rgba(255,255,255,.04);border-radius:4px;overflow:hidden;margin-right:10px}
+.bar-fill{height:100%;border-radius:4px;transition:width .3s;background:rgba(255,255,255,.12)}
+.bar-fill.civil{background:linear-gradient(90deg,#c9a227,#e6c84a)}
+.bar-amt{font-size:12px;font-family:'DM Mono',monospace;color:#e8e4df;width:80px;text-align:right}
+.total-row{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.1);padding-top:8px;margin-top:8px}
+.total-row span:first-child{font-size:13px;font-weight:600}
+.total-row span:last-child{font-size:15px;font-weight:700;font-family:'DM Mono',monospace}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.compare-a{background:rgba(255,255,255,.03);border-radius:10px;padding:16px;border:1px solid rgba(255,255,255,.06)}
+.compare-b{background:rgba(201,162,39,.06);border-radius:10px;padding:16px;border:1px solid rgba(201,162,39,.2)}
+.compare-tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.compare-tag.a{color:#8a8a8a}.compare-tag.b{color:#c9a227}
+.compare-sub{font-size:11px;color:#6a6a6a;margin-bottom:4px}
+.compare-val{font-size:20px;font-weight:700;font-family:'DM Mono',monospace}
+.compare-note{font-size:11px;color:#6a6a6a;margin-top:4px}
+.notes{background:rgba(201,162,39,.06);border-radius:10px;padding:18px;border:1px solid rgba(201,162,39,.15);margin-top:8px;font-size:12px;color:#8a8a8a;line-height:1.6}
+.notes strong{color:#c9a227}
+.green{color:#4ade80}.red{color:#ef4444}.yellow{color:#facc15}
+@media(max-width:800px){.cols{flex-direction:column}.col-l{border-right:none;border-bottom:1px solid rgba(255,255,255,.04)}.compare-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-tag">Keevs Construction — Investment Feasibility</div>
+  <div class="hdr-title">58–60 Rees James Road</div>
+  <div class="hdr-sub">Raymond Terrace — 25-Lot Residential Subdivision</div>
+</div>
+
+<div class="top-stats" id="topStats"></div>
+
+<div class="cols">
+  <div class="col-l" id="inputs"></div>
+  <div class="col-r" id="analysis"></div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const fmt = n => '$' + Math.round(n).toLocaleString('en-AU');
+const fmtShort = n => n >= 1e6 ? '$' + (n/1e6).toFixed(2) + 'M' : n >= 1e3 ? '$' + (n/1e3).toFixed(0) + 'k' : '$' + n.toFixed(0);
+
+const V = {
+  landCostPer: 1200000, numBlocks: 2, totalLots: 25, avgLotPrice: 340000,
+  civilCostBase: 2000000, civilMarkup: 10,
+  daCosts: 180000, councilContribs: 20000, hunterWater: 8000,
+  surveyEngineering: 250000, legal: 80000,
+  sellingCosts: 3.0, contingency: 5, financeCostPct: 7, financeMonths: 18,
+  profitSharePct: 20
+};
+
+const sliders = [
+  { section: 'Land Acquisition', items: [
+    { key: 'landCostPer', label: 'Price per block (parent lot)', min: 600000, max: 2000000, step: 25000, note: 'Allhomes est. $1.05–1.39M for No.58 (8,498m²)' },
+    { key: 'numBlocks', label: 'Number of parent lots', min: 1, max: 3, step: 1, fmt: v => v },
+  ]},
+  { section: 'Lot Sales Revenue', items: [
+    { key: 'avgLotPrice', label: 'Average lot sale price', min: 250000, max: 500000, step: 5000, note: 'Binns St: $210–365k. Potter\'s Lane avg: ~$360k (2022). Adjust for 2026.' },
+    { key: 'totalLots', label: 'Total lots', min: 10, max: 35, step: 1, fmt: v => v },
+  ]},
+  { section: 'Civil Works (Keevs)', items: [
+    { key: 'civilCostBase', label: 'Civil cost base (your cost)', min: 1200000, max: 3000000, step: 50000 },
+    { key: 'civilMarkup', label: 'Markup offered to Lucas', min: 0, max: 30, step: 1, fmt: v => v + '%' },
+  ]},
+  { section: 'Other Development Costs', items: [
+    { key: 'daCosts', label: 'DA / planning / consultants', min: 50000, max: 400000, step: 10000 },
+    { key: 'councilContribs', label: 'Council s7.11 contributions (per new lot)', min: 5000, max: 40000, step: 1000, note: 'Port Stephens s7.11 — check current rates PDF' },
+    { key: 'hunterWater', label: 'Hunter Water (per new lot)', min: 0, max: 20000, step: 500, note: '50% rate from Jul 2025 reintroduction' },
+    { key: 'surveyEngineering', label: 'Survey, engineering, geotech', min: 100000, max: 500000, step: 10000 },
+    { key: 'legal', label: 'Legal / conveyancing', min: 20000, max: 200000, step: 5000 },
+    { key: 'sellingCosts', label: 'Selling costs (agent + marketing)', min: 1, max: 5, step: 0.25, fmt: v => v + '%' },
+    { key: 'contingency', label: 'Contingency', min: 0, max: 15, step: 1, fmt: v => v + '%' },
+    { key: 'financeCostPct', label: 'Finance rate (dev finance)', min: 4, max: 12, step: 0.5, fmt: v => v + '% p.a.' },
+    { key: 'financeMonths', label: 'Finance term', min: 6, max: 36, step: 3, fmt: v => v + ' months' },
+  ]},
+  { section: 'Keevs Deal Structure', items: [
+    { key: 'profitSharePct', label: 'Your profit share', min: 5, max: 40, step: 1, fmt: v => v + '%' },
+  ]}
+];
+
+function buildInputs() {
+  let html = '';
+  sliders.forEach(sec => {
+    // Put Keevs Deal Structure section in right column
+    if (sec.section === 'Keevs Deal Structure') return;
+    html += `<div class="section"><div class="sec-title">${sec.section}</div>`;
+    sec.items.forEach(s => {
+      html += `<div class="slider-wrap">
+        <div class="slider-row"><span class="slider-label">${s.label}</span><span class="slider-val" id="v_${s.key}"></span></div>
+        <input type="range" id="s_${s.key}" min="${s.min}" max="${s.max}" step="${s.step}" value="${V[s.key]}" oninput="V['${s.key}']=Number(this.value);update()">
+        ${s.note ? `<div class="slider-note">${s.note}</div>` : ''}
+      </div>`;
+    });
+    if (sec.section === 'Land Acquisition') html += '<div class="info-box" id="landInfo"></div>';
+    if (sec.section === 'Civil Works (Keevs)') html += '<div class="info-box" id="civilInfo"></div>';
+    html += '</div>';
+  });
+  $('#inputs').innerHTML = html;
+}
+
+function calc() {
+  const landCost = V.landCostPer * V.numBlocks;
+  const civilSell = V.civilCostBase * (1 + V.civilMarkup / 100);
+  const civilMargin = civilSell - V.civilCostBase;
+  const civilAt30 = V.civilCostBase * 1.30;
+  const marginForgone = civilAt30 - civilSell;
+  const totalRevenue = V.totalLots * V.avgLotPrice;
+  const newLots = V.totalLots - V.numBlocks;
+  const councilTotal = V.councilContribs * newLots;
+  const hwTotal = V.hunterWater * newLots;
+  const sellingTotal = totalRevenue * (V.sellingCosts / 100);
+  const subtotal = landCost + civilSell + V.daCosts + councilTotal + hwTotal + V.surveyEngineering + V.legal + sellingTotal;
+  const contingencyAmt = subtotal * (V.contingency / 100);
+  const preFin = subtotal + contingencyAmt;
+  const financeAmt = preFin * (V.financeCostPct / 100) * (V.financeMonths / 12);
+  const totalDevCost = preFin + financeAmt;
+  const devProfit = totalRevenue - totalDevCost;
+  const devMargin = totalRevenue > 0 ? (devProfit / totalRevenue) * 100 : 0;
+  const keevsShare = devProfit * (V.profitSharePct / 100);
+  const keevsTotalReturn = civilMargin + keevsShare;
+  const keevsROI = marginForgone > 0 ? (keevsShare / marginForgone) * 100 : 0;
+  const constructionOnly = civilAt30 - V.civilCostBase;
+  const lucasSaving = civilAt30 - civilSell;
+  const lucasShare = devProfit * ((100 - V.profitSharePct) / 100);
+  return { landCost, civilSell, civilMargin, civilAt30, marginForgone, totalRevenue, councilTotal, hwTotal, sellingTotal, subtotal, contingencyAmt, financeAmt, totalDevCost, devProfit, devMargin, preFin, keevsShare, keevsTotalReturn, keevsROI, constructionOnly, lucasSaving, lucasShare };
+}
+
+function statBox(label, value, sub, color, bg) {
+  return `<div class="stat-box" style="background:${bg || 'rgba(255,255,255,.03)'}">
+    <div class="stat-label">${label}</div>
+    <div class="stat-value" style="color:${color || '#e8e4df'}">${value}</div>
+    ${sub ? `<div class="stat-sub">${sub}</div>` : ''}
+  </div>`;
+}
+
+function update() {
+  // Update slider value displays
+  sliders.forEach(sec => sec.items.forEach(s => {
+    const el = document.getElementById('v_' + s.key);
+    if (el) el.textContent = s.fmt ? s.fmt(V[s.key]) : fmt(V[s.key]);
+  }));
+
+  const m = calc();
+  const pc = m.devProfit > 0 ? '#4ade80' : '#ef4444';
+
+  // Top stats
+  $('#topStats').innerHTML =
+    statBox('Total Revenue', fmtShort(m.totalRevenue), `${V.totalLots} lots @ ${fmt(V.avgLotPrice)} avg`) +
+    statBox('Total Dev Cost', fmtShort(m.totalDevCost)) +
+    statBox('Dev Profit', fmtShort(m.devProfit), `${m.devMargin.toFixed(1)}% margin on revenue`, pc);
+
+  // Land info
+  const li = document.getElementById('landInfo');
+  if (li) li.innerHTML = `Total land cost: <strong>${fmt(m.landCost)}</strong>`;
+
+  // Civil info
+  const ci = document.getElementById('civilInfo');
+  if (ci) ci.innerHTML = `Civil sell price: <strong>${fmt(m.civilSell)}</strong><br>
+    Your margin at ${V.civilMarkup}%: <strong style="color:#4ade80">${fmt(m.civilMargin)}</strong><br>
+    Margin forgone (vs 30%): <strong style="color:#facc15">${fmt(m.marginForgone)}</strong> — this is your "investment"`;
+
+  // Right column
+  const costs = [
+    ['Land acquisition', m.landCost, false],
+    ['Civil works (Keevs)', m.civilSell, true],
+    ['DA / planning', V.daCosts, false],
+    ['Council contributions', m.councilTotal, false],
+    ['Hunter Water charges', m.hwTotal, false],
+    ['Survey / engineering', V.surveyEngineering, false],
+    ['Legal', V.legal, false],
+    ['Selling costs', m.sellingTotal, false],
+    ['Contingency', m.contingencyAmt, false],
+    ['Finance costs', m.financeAmt, false],
+  ];
+
+  let barsHtml = '';
+  costs.forEach(([label, val, isCivil]) => {
+    const pct = m.totalDevCost > 0 ? (val / m.totalDevCost) * 100 : 0;
+    barsHtml += `<div class="bar-row">
+      <span class="bar-label">${label}</span>
+      <div class="bar-track"><div class="bar-fill${isCivil ? ' civil' : ''}" style="width:${Math.min(pct,100)}%"></div></div>
+      <span class="bar-amt">${fmt(val)}</span>
+    </div>`;
+  });
+  barsHtml += `<div class="total-row"><span>Total Development Cost</span><span>${fmt(m.totalDevCost)}</span></div>`;
+
+  // Deal structure slider
+  const dealSlider = sliders.find(s => s.section === 'Keevs Deal Structure').items[0];
+
+  const upside = m.keevsTotalReturn - m.constructionOnly;
+  const compareValColor = m.keevsTotalReturn > m.constructionOnly ? '#4ade80' : '#ef4444';
+  const compareNote = upside > 0
+    ? `+${fmt(upside)} upside. Carries development risk.`
+    : `${fmt(upside)} vs construction-only. Carries development risk.`;
+
+  $('#analysis').innerHTML = `
+    <div class="section"><div class="sec-title">Cost Breakdown</div>${barsHtml}</div>
+
+    <div class="section"><div class="sec-title">Keevs Deal Structure</div>
+      <div class="slider-wrap">
+        <div class="slider-row"><span class="slider-label">${dealSlider.label}</span><span class="slider-val" id="v_profitSharePct">${V.profitSharePct}%</span></div>
+        <input type="range" id="s_profitSharePct" min="${dealSlider.min}" max="${dealSlider.max}" step="${dealSlider.step}" value="${V.profitSharePct}" oninput="V.profitSharePct=Number(this.value);update()">
+      </div>
+      <div class="flex-row" style="margin-top:12px">
+        ${statBox('Margin Forgone (Investment)', fmt(m.marginForgone), 'Difference: 30% vs offered markup', '#facc15', 'rgba(250,204,21,.06)')}
+        ${statBox('Your Profit Share', fmt(m.keevsShare), `${V.profitSharePct}% of dev profit`, m.keevsShare > 0 ? '#4ade80' : '#ef4444', m.keevsShare > 0 ? 'rgba(74,222,128,.06)' : 'rgba(239,68,68,.06)')}
+      </div>
+      <div class="flex-row" style="margin-top:12px">
+        ${statBox('Total Keevs Return', fmt(m.keevsTotalReturn), `${V.civilMarkup}% margin + profit share`, m.keevsTotalReturn > 0 ? '#4ade80' : '#ef4444', 'rgba(74,222,128,.04)')}
+        ${statBox('ROI on Forgone Margin', m.marginForgone > 0 ? m.keevsROI.toFixed(0) + '%' : 'N/A', 'Profit share ÷ margin forgone', m.keevsROI > 100 ? '#4ade80' : '#facc15', 'rgba(201,162,39,.04)')}
+      </div>
+    </div>
+
+    <div class="section"><div class="sec-title">Comparison: Construction-Only vs Invest</div>
+      <div class="compare-grid">
+        <div class="compare-a">
+          <div class="compare-tag a">Option A: Construction Only</div>
+          <div class="compare-sub">Civil @ 30% markup</div>
+          <div class="compare-val" style="color:#e8e4df">${fmt(m.constructionOnly)}</div>
+          <div class="compare-note">Certain. No development risk.</div>
+        </div>
+        <div class="compare-b">
+          <div class="compare-tag b">Option B: Invest + Reduced Markup</div>
+          <div class="compare-sub">Civil @ ${V.civilMarkup}% + ${V.profitSharePct}% profit share</div>
+          <div class="compare-val" style="color:${compareValColor}">${fmt(m.keevsTotalReturn)}</div>
+          <div class="compare-note">${compareNote}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section"><div class="sec-title">Lucas's View</div>
+      <div class="flex-row">
+        ${statBox('Civil Cost Saving', fmt(m.lucasSaving), 'Vs paying you 30% markup', '#4ade80', 'rgba(74,222,128,.04)')}
+        ${statBox("Lucas's Profit Share", fmt(m.lucasShare), `${100 - V.profitSharePct}% of dev profit`, m.lucasShare > 0 ? '#4ade80' : '#ef4444', 'rgba(74,222,128,.04)')}
+      </div>
+    </div>
+
+    <div class="notes">
+      <strong>Assumptions & Notes</strong><br>
+      • Land values estimated from Allhomes ($1.05–1.39M for No.58, 8,498m²). No.60 assumed similar.<br>
+      • Lot prices benchmarked from Binns St release ($210–365k), Potter's Lane final stage (~$360k in 2022), adjusted for 2026 market.<br>
+      • 30 Rees James Rd (1.9ac, house) under contract $1.7–1.8M.<br>
+      • Port Stephens s7.11 contributions — rate varies by location, assumed ~$20k/lot pending verification.<br>
+      • Hunter Water developer charges at 50% reintroduction rate from Jul 2025.<br>
+      • Finance modelled as simple interest on pre-finance costs over the term.<br>
+      • Civil concept shows 13 lots on No.58. Balance assumed on No.60 to reach 25 total.<br>
+      • This is a preliminary model only — not financial advice. Verify all inputs independently.
+    </div>
+  `;
+}
+
+buildInputs();
+update();
+</script>
+</body>
+</html>
